@@ -24,6 +24,8 @@ pub fn draw(frame: &mut Frame, state: &TuiState) {
 
     if state.show_info_modal {
         draw_info_modal(frame, state);
+    } else if state.show_help_modal {
+        draw_help_modal(frame);
     }
 }
 
@@ -154,7 +156,7 @@ fn draw_footer(frame: &mut Frame, state: &TuiState, area: Rect) {
     } else if !state.filter.is_empty() {
         format!("Filter: '{}' (/ to edit)", state.filter)
     } else {
-        "j/k:Move  l/Enter:Open  h:Up  s:Sort  r:Rev  a:Size  c:Items  /:Filter  Space:Mark  i:Info  R:Rescan  o:Finder  t:Term  q:Quit".to_string()
+        "j/k:Move  l/Enter:Open  h:Up  s:Sort  r:Rev  a:Size  /:Filter  o/f:Finder  O:Dir  t:Term  ?:Help  q:Quit".to_string()
     };
 
     let (marked_cnt, marked_bytes) = state.marked_summary();
@@ -191,6 +193,39 @@ fn draw_info_modal(frame: &mut Frame, state: &TuiState) {
         Block::default()
             .borders(Borders::ALL)
             .title(" Entry Metadata (Read-Only) "),
+    );
+    frame.render_widget(modal, area);
+}
+
+fn draw_help_modal(frame: &mut Frame) {
+    let lines = vec![
+        Line::from("Navigation:"),
+        Line::from("  j / Down, k / Up          Move cursor down / up"),
+        Line::from("  g / Home, G / End         Jump to top / bottom"),
+        Line::from("  PgUp/PgDn, Ctrl+u/d       Page up / down"),
+        Line::from("  l / Right / Enter         Open selected directory"),
+        Line::from("  h / Left / Backspace      Go to parent directory"),
+        Line::from("View & Filter:"),
+        Line::from("  s / r                     Cycle sort key / reverse order"),
+        Line::from("  a / c                     Toggle disk vs apparent / item count"),
+        Line::from("  /                         Incremental filter (Esc clears)"),
+        Line::from("  Space                     Mark entry (sums marked sizes)"),
+        Line::from("  i                         Show entry metadata"),
+        Line::from("Actions (Read-Only):"),
+        Line::from("  o / f                     Open selected in Finder / file manager"),
+        Line::from("  O                         Open current directory in Finder"),
+        Line::from("  t                         Open terminal at directory"),
+        Line::from("  R                         Rescan"),
+        Line::from("  ?                         Toggle this shortcuts help"),
+        Line::from("  q / Ctrl+c                Quit"),
+    ];
+
+    let area = centered_rect(72, 75, frame.area());
+    frame.render_widget(Clear, area);
+    let modal = Paragraph::new(lines).block(
+        Block::default()
+            .borders(Borders::ALL)
+            .title(" Keyboard Shortcuts (Press ? or Esc to close) "),
     );
     frame.render_widget(modal, area);
 }

@@ -1,6 +1,12 @@
+<p align="center">
+  <img src="docs/logo.jpg" alt="dux logo" width="140" />
+</p>
+
 # `dux`
 
 A fast, strictly read-only, async/parallel disk usage analyzer written in Rust.
+
+![dux interactive TUI](docs/screenshot.jpg)
 
 ## Features
 

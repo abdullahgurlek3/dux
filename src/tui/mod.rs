@@ -186,6 +186,16 @@ fn handle_key(state: &mut TuiState, key: KeyEvent) -> KeyAction {
         return KeyAction::Continue;
     }
 
+    if state.show_help_modal {
+        if matches!(
+            key.code,
+            KeyCode::Char('?') | KeyCode::Esc | KeyCode::Enter | KeyCode::Char('q')
+        ) {
+            state.show_help_modal = false;
+        }
+        return KeyAction::Continue;
+    }
+
     if state.filter_active {
         match key.code {
             KeyCode::Esc => {
@@ -237,6 +247,7 @@ fn handle_key(state: &mut TuiState, key: KeyEvent) -> KeyAction {
         KeyCode::Char('/') => state.filter_active = true,
         KeyCode::Char(' ') => state.toggle_mark(),
         KeyCode::Char('i') => state.show_info_modal = true,
+        KeyCode::Char('?') => state.show_help_modal = true,
         KeyCode::Char('R') => return KeyAction::Rescan,
         KeyCode::Char('o') | KeyCode::Char('f') => return KeyAction::OpenSelected,
         KeyCode::Char('O') => return KeyAction::OpenCurrentDir,
