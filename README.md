@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.jpg" alt="dux logo" width="140" />
+  <img src="docs/dux-logo.jpg" alt="dux logo" width="140" />
 </p>
 
 # `dux`
@@ -93,6 +93,7 @@ dux --import snapshot.json
 | `O` | Open current directory in Finder / file manager |
 | `t` | Open OS terminal at directory |
 | `R` | Rescan |
+| `?` | Show keyboard shortcuts modal |
 | `q` / `Ctrl+c` | Quit |
 
 ## Docker
@@ -106,3 +107,7 @@ docker run --rm -it -v /path/to/inspect:/scan:ro dux /scan
 # Non-interactive CLI summary
 docker run --rm -v /path/to/inspect:/scan:ro dux --cli /scan
 ```
+
+## Specification
+
+See [SPEC.md](SPEC.md) for the full architecture, data model, and design specification.
